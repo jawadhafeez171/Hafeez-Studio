@@ -77,6 +77,13 @@ export default async function AreaPage({ params }: Props) {
     '@context': 'https://schema.org',
     '@graph': [
       {
+        '@type': 'WebPage',
+        '@id': pageUrl,
+        url: pageUrl,
+        name: `Maths & Physics Home Tutor in ${area.name} | Classes 8–10`,
+        isPartOf: { '@id': `${TUITION_ORIGIN}/#website` },
+      },
+      {
         '@type': 'Service',
         '@id': `${pageUrl}#service`,
         name: `Maths and Physics home tuition in ${area.name}`,

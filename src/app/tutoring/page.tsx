@@ -135,6 +135,13 @@ const business = {
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${TUITION_ORIGIN}/#website`,
+      name: 'Hafeez Tutor',
+      alternateName: ['Hafeez Tuition', 'Hafeez Tutor Bangalore'],
+      url: `${TUITION_ORIGIN}/`,
+    },
     business,
     {
       '@type': 'FAQPage',
