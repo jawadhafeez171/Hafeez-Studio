@@ -21,10 +21,30 @@ const flow = [
 
 // An illustration of how the pieces fit together, not a client case study
 const example = [
-  { time: '10:02 pm', text: 'A patient messages your clinic on WhatsApp asking about knee consultation fees.' },
-  { time: '10:02 pm', text: 'The assistant answers from your own price list and timings, then asks which day suits them.' },
-  { time: '10:04 pm', text: 'It books the 11:30 am slot in your calendar and sends the patient a confirmation.' },
-  { time: '8:30 am', text: 'Your front desk opens the Google Sheet and sees the booking, with the conversation attached.' },
+  {
+    time: '10:02 pm',
+    role: 'Patient · WhatsApp',
+    kind: 'patient' as const,
+    text: 'Hi, what are your knee consultation fees and tomorrow morning timings?',
+  },
+  {
+    time: '10:02 pm',
+    role: 'AI Assistant',
+    kind: 'assistant' as const,
+    text: 'Replies from your price list & timings, then asks which slot suits them.',
+  },
+  {
+    time: '10:04 pm',
+    role: 'AI Assistant',
+    kind: 'assistant' as const,
+    text: 'Books the 11:30 am slot in your calendar and sends the patient a confirmation.',
+  },
+  {
+    time: '8:30 am',
+    role: 'Google Sheet Sync',
+    kind: 'sync' as const,
+    text: 'Your front desk opens the sheet and sees the booking, with the conversation attached.',
+  },
 ];
 
 const offers = [

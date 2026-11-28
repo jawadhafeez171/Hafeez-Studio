@@ -2,21 +2,30 @@
    Single column, hairlines between sections, no images, cards, shadows or gradients. */
 
 .tutor {
-  --paper: #ffffff;
-  --ink: #16211c; /* 16.6:1 on white */
-  --ink-soft: #4d5a53; /* 7.2:1 */
-  --rule: #dde3df;
+  --paper: #fcfdfb;
+  --ink: #16211c; /* 16.4:1 on paper */
+  --ink-soft: #43544c; /* 7.6:1 */
+  --rule: #d8e4dd;
   --green: #08734f; /* white text on it 6.5:1 */
   --green-hover: #065a3e;
-  --band: #e1f1ff; /* sky blue behind the header and hero */
-  --pill: #ffffff;
+  --band: #e8f3ff; /* soft sky blue behind the header and hero */
+  --band-border: #c6def2;
+  --band-mint: #eff7f2;
+  --band-cream: #fff6d6;
+  --heading-green: #075b42;
+  --accent-warm: #edbd42;
+  --accent-warm-ink: #8a5a00;
+  --accent-warm-bg: #fff9e6;
+  --step-blue: #245b9c;
+  --step-blue-bg: #eef5fc;
+  --pill: #fff9e6;
   --t-font: var(--font-atkinson), 'Segoe UI', system-ui, sans-serif;
 
   /* Tokens the shared contact dialog reads */
   --font-sans: var(--t-font);
   --font-serif: var(--t-font);
   --bg-main: var(--paper);
-  --bg-surface: #f4f7f5;
+  --bg-surface: #eff6f2;
   --bg-card: var(--paper);
   --modal-bg: var(--paper);
   --text-primary: var(--ink);
@@ -88,7 +97,9 @@ body:has(.tutor) {
 .t-header {
   position: relative;
   z-index: 20;
-  background: var(--band);
+  background: rgba(225, 241, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--rule);
 }
 /* On wider screens it stays in reach while reading */
@@ -142,28 +153,33 @@ body:has(.tutor) {
 .t-top-link:hover {
   color: var(--ink) !important;
 }
-/* Phones: the section links move to their own short row under the wordmark */
+.t-top-label {
+  display: none;
+}
+/* Phones: the section links wrap cleanly onto their own row under the wordmark */
 @media (max-width: 639px) {
   .t-top {
     padding-top: 8px;
+    padding-bottom: 4px;
   }
   .t-nav {
     order: 3;
     width: 100%;
-    gap: 0 18px;
-    overflow-x: auto;
-    scrollbar-width: none;
+    flex-wrap: wrap;
+    gap: 0 14px;
+    border-top: 1px solid rgba(7, 91, 66, 0.1);
+    margin-top: 4px;
   }
   .t-nav a {
     white-space: nowrap;
   }
 }
 @media (max-width: 420px) {
-  .t-top-link .num {
+  .t-top-num {
     display: none;
   }
-  .t-top-link::after {
-    content: 'WhatsApp';
+  .t-top-label {
+    display: inline;
   }
 }
 /* Section links land with the heading clear of the sticky header */
@@ -244,7 +260,8 @@ body:has(.tutor) {
   padding: 8px 16px;
   border-radius: 999px;
   background: var(--pill);
-  color: var(--green-hover); /* 7:1 on the pill */
+  border: 1.5px solid var(--accent-warm);
+  color: var(--green-hover); /* 6.8:1 on warm cream */
   font-size: clamp(1.02rem, 1.8vw, 1.12rem);
   font-weight: 700;
 }
@@ -450,6 +467,11 @@ body:has(.tutor) {
 }
 
 .t-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
   padding-top: 24px;
   padding-bottom: calc(32px + env(safe-area-inset-bottom));
   border-top: 1px solid var(--rule);
@@ -458,6 +480,14 @@ body:has(.tutor) {
 }
 .t-foot p {
   margin: 0;
+}
+.t-foot-top {
+  color: var(--green-hover);
+  font-weight: 700;
+  text-decoration: none;
+}
+.t-foot-top:hover {
+  text-decoration: underline;
 }
 
 /* ── Floating buttons: WhatsApp, with back-to-top above it ── */
@@ -486,21 +516,22 @@ body:has(.tutor) {
   background: var(--green-hover);
   transform: translateY(-2px);
 }
-/* Call: a warm amber that echoes the yellow top band, distinct from the WhatsApp green */
+/* Call: matches the crisp white secondary Call button */
 .t-float-call {
   display: grid;
   place-items: center;
   width: 50px;
   height: 50px;
-  border: 0;
+  border: 1.5px solid var(--border-strong);
   border-radius: 50%;
-  background: #e8b13a;
-  color: var(--ink) !important; /* icon 8.5:1 on the amber */
+  background: var(--paper);
+  color: var(--ink) !important;
   box-shadow: 0 4px 12px -4px rgba(22, 33, 28, 0.25);
-  transition: background-color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
 }
 .t-float-call:hover {
-  background: #d9a02a;
+  border-color: var(--green);
+  background: var(--bg-surface);
   transform: translateY(-2px);
 }
 @media (max-width: 639px) {
@@ -576,18 +607,390 @@ body:has(.tutor) {
 }
 
 /* A brighter colour treatment on the original single-column layout. */
-.t-title, .t-wordmark { color: #075b42; }
-.t-header { border-bottom-color: #b9d8ed; }
-.t-hero-band { background: #e1f1ff; border-bottom: 3px solid #9bcbed; }
-.t-h2 { color: #075b42; }
-.t-h2::after { content: ''; display: block; width: 42px; height: 4px; margin-top: 12px; border-radius: 2px; background: #edbd42; }
+.t-title, .t-wordmark { color: var(--heading-green); }
+.t-header { border-bottom-color: var(--band-border); }
+.t-hero-band { background: var(--band); border-bottom: 1px solid var(--band-border); }
+.t-h2 { color: var(--heading-green); }
+.t-close .t-h2::after { content: ''; display: block; width: 42px; height: 4px; margin-top: 12px; border-radius: 2px; background: var(--accent-warm); }
 .tutor main { overflow-x: clip; }
 .t-section:has(> #how), .t-section:has(> #schedule), .t-close { position: relative; isolation: isolate; }
 .t-section:has(> #how)::before, .t-section:has(> #schedule)::before, .t-close::before { content: ''; position: absolute; inset: 0 calc((100% - 100vw) / 2); z-index: -1; }
-.t-section:has(> #how)::before { background: #eaf4ff; }
-.t-section:has(> #schedule)::before { background: #eff9f1; }
-.t-close::before { background: #fff0bd; }
-.t-section:has(> #how) .t-steps li::before { color: #245b9c; }
-.t-faq details[open] summary { color: var(--green); }
-.t-book { border: 1px solid transparent; }
-.t-book:hover { border-color: #064c36; }
+.t-section:has(> #how)::before,
+.t-section:has(> #schedule)::before { background: var(--band-mint); }
+.t-close::before { background: var(--band-cream); }
+.t-section:has(> #how) .t-steps li::before { color: var(--step-blue); }
+.t-faq details[open] {
+  background: var(--band-mint);
+  border-left: 3px solid var(--green);
+  padding: 0 14px;
+  border-radius: 0 10px 10px 0;
+}
+.t-faq details[open] summary { color: var(--green-hover); }
+.t-book {
+  border: 1px solid transparent;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.t-book:hover {
+  border-color: var(--green-hover);
+  transform: translateY(-2px);
+}
+.t-book:active {
+  transform: translateY(1px);
+}
+
+/* ── Secondary Call CTA + Desktop Copy Button ───────────── */
+.t-call-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.t-call {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 54px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--paper);
+  color: var(--ink) !important;
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.t-call:hover {
+  border-color: var(--green);
+  background: var(--bg-surface);
+  transform: translateY(-2px);
+}
+.t-call:active {
+  transform: translateY(1px);
+}
+.t-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 54px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+}
+.t-copy-btn:hover {
+  border-color: var(--green);
+  color: var(--ink);
+  background: var(--bg-surface);
+}
+.t-copy-btn:active {
+  transform: scale(0.97);
+}
+.t-copy-btn.is-copied {
+  border-color: var(--green);
+  background: var(--band-mint);
+  color: var(--green-hover);
+}
+@media (max-width: 639px) {
+  .t-copy-btn {
+    display: none;
+  }
+}
+
+/* ── Smooth FAQ Reveal & Card Tactile Polish ────────────── */
+@keyframes tFaqIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .t-faq details[open] p {
+    animation: tFaqIn 0.22s cubic-bezier(0.25, 1, 0.5, 1) both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .t-book:hover,
+  .t-book:active,
+  .t-call:hover,
+  .t-call:active,
+  .t-board-item:hover,
+  .t-area-chip--link:hover {
+    transform: none !important;
+  }
+}
+
+.t-area-match-status {
+  margin: -6px 0 14px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--green-hover);
+}
+
+/* ── 3-Step Horizontal Cards on Desktop ─────────────────── */
+@media (min-width: 640px) {
+  .t-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .t-steps-grid li {
+    background: var(--paper);
+    border: 1px solid var(--band-border);
+    border-radius: 14px;
+    padding: 52px 16px 16px !important;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+  .t-steps-grid li::before {
+    top: 14px !important;
+    left: 16px !important;
+    width: 28px !important;
+    height: 28px !important;
+    border-radius: 50% !important;
+    background: var(--step-blue-bg) !important;
+    color: var(--step-blue) !important;
+    display: grid !important;
+    place-items: center !important;
+    font-size: 0.95rem !important;
+  }
+  .t-steps-grid li:last-child::before {
+    background: var(--band-mint) !important;
+    color: var(--green-hover) !important;
+  }
+}
+
+/* ── Area Search Input ──────────────────────────────────── */
+.t-area-search-wrap {
+  position: relative;
+  margin-bottom: 18px;
+  max-width: 400px;
+}
+.t-area-search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-soft);
+  pointer-events: none;
+}
+.t-area-search {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 48px 10px 42px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 16px;
+}
+.t-area-search:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px var(--accent-tint-strong);
+}
+.t-area-clear {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-soft);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.t-area-clear:hover {
+  background: var(--bg-surface);
+  color: var(--ink);
+}
+
+/* ── Mobile Sticky Bottom Bar ───────────────────────────── */
+.t-mobile-bar {
+  display: none;
+}
+@media (max-width: 639px) {
+  .t-float {
+    display: none;
+  }
+  .t-foot {
+    padding-right: 20px;
+    padding-bottom: calc(92px + env(safe-area-inset-bottom));
+  }
+  .t-mobile-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 10px;
+    padding: 10px max(16px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--rule);
+    transform: translateY(110%);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .t-mobile-bar.is-visible {
+    transform: translateY(0);
+  }
+  .t-mobile-bar .t-call,
+  .t-mobile-bar .t-book {
+    min-height: 48px;
+    font-size: 0.95rem;
+    padding: 0 14px;
+  }
+}
+
+/* ── Tutor Credential Pills ─────────────────────────────── */
+.t-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+}
+.t-facts li {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--band-mint);
+  border: 1px solid rgba(8, 115, 79, 0.22);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--green-hover);
+}
+
+/* ── Syllabus / Board List (tight typographic rows) ─────── */
+.t-boards-list {
+  margin: 0;
+  border-top: 1px solid var(--rule);
+}
+.t-board-row {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  align-items: baseline;
+  gap: 8px 18px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.t-board-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  background: var(--band-mint);
+  color: var(--green-hover);
+  width: fit-content;
+}
+.t-board-tag--icse {
+  background: var(--step-blue-bg);
+  color: var(--step-blue);
+}
+.t-board-tag--igcse {
+  background: var(--accent-warm-bg);
+  color: var(--accent-warm-ink);
+}
+.t-board-desc {
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+@media (max-width: 480px) {
+  .t-board-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Scannable Bangalore Area Chips ─────────────────────── */
+.t-area-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px !important;
+}
+.t-area-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: var(--bg-surface);
+  font-size: 0.9rem;
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+.t-area-chip--link {
+  background: var(--paper);
+  border-color: var(--accent-border);
+  color: var(--green-hover);
+  font-weight: 600;
+}
+.t-area-chip--link:hover {
+  border-color: var(--green);
+  background: var(--accent-tint);
+  text-decoration: underline;
+  transform: translateY(-1px);
+}
+.t-area-arrow {
+  font-size: 0.8em;
+  opacity: 0.75;
+}
+.t-area-chip--plain {
+  color: var(--ink-soft);
+}
+
+/* ── Unique Local Highlights on Area Pages ──────────────── */
+.t-local-highlights {
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--band-mint);
+  border: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.t-local-label {
+  margin: 0 0 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--green-hover);
+}
+.t-local-note {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+.t-local-note strong {
+  color: var(--ink);
+}

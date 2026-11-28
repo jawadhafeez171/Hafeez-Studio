@@ -55,6 +55,9 @@ export default function HeroProof() {
             sizes="220px"
             style={{ objectFit: 'cover', objectPosition: 'top' }}
           />
+          <span className="phone-frame-badge" aria-hidden="true">
+            Open live site ↗
+          </span>
         </div>
       </motion.a>
       <motion.a
@@ -78,6 +81,9 @@ export default function HeroProof() {
             sizes="250px"
             style={{ objectFit: 'cover', objectPosition: 'top' }}
           />
+          <span className="phone-frame-badge" aria-hidden="true">
+            Open live site ↗
+          </span>
         </div>
       </motion.a>
       <figcaption className="hero-proof-caption">

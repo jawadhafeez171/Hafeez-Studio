@@ -1,10 +1,11 @@
 import React from 'react';
 import { TUITION_ORIGIN } from '@/lib/sites';
 import { TUTOR_PHONE_DISPLAY } from '@/lib/tutor';
-import { BookButton } from './_components/contact';
+import { BookButton, CallButton } from './_components/contact';
 import { TutorFooter, TutorHeader, included } from './_components/chrome';
 import { slugByAreaName } from './areas';
-import { LessonDetails, TutorIntroduction, practicalFaqs, trialDescription } from './_components/teaching-details';
+import { BoardCoverage, LessonDetails, TutorIntroduction, practicalFaqs, trialDescription } from './_components/teaching-details';
+import AreaDirectory from './_components/AreaDirectory';
 
 // Header links to the page's sections
 const navLinks = [
@@ -16,7 +17,7 @@ const navLinks = [
 
 const steps = [
   "Message on WhatsApp with your child's class, board and area.",
-  'I arrange a free trial class at your home to understand where your child needs help and work through a topic together.',
+  'I arrange a free trial class at your home to discuss difficulties, work through a topic, and see how I teach before deciding.',
   'If it suits you, regular classes continue at ₹600 an hour.',
 ];
 
@@ -169,12 +170,14 @@ export default function TutoringPage() {
             </p>
             <div className="t-actions">
               <BookButton />
+              <CallButton />
             </div>
           </div>
         </section>
 
         <div className="t-wrap">
           <TutorIntroduction />
+          <BoardCoverage />
           <section className="t-section" aria-labelledby="included">
             <h2 id="included" className="t-h2">
               What&apos;s included
@@ -190,12 +193,11 @@ export default function TutoringPage() {
             <h2 id="how" className="t-h2">
               How it starts
             </h2>
-            <ol className="t-list t-steps">
+            <ol className="t-list t-steps t-steps-grid">
               {steps.map((step) => (
                 <li key={step}>{step}</li>
               ))}
             </ol>
-            <p className="t-areas-note">{trialDescription}</p>
           </section>
 
           <LessonDetails />
@@ -204,24 +206,7 @@ export default function TutoringPage() {
             <h2 id="areas" className="t-h2">
               Areas covered in Bangalore
             </h2>
-            <dl className="t-areas">
-              {areaGroups.map((g) => (
-                <div key={g.name}>
-                  <dt>{g.name}</dt>
-                  <dd>
-                    {g.areas.map((name, i) => {
-                      const slug = slugByAreaName.get(name);
-                      return (
-                        <React.Fragment key={name}>
-                          {slug ? <a href={`/${slug}`}>{name}</a> : name}
-                          {i < g.areas.length - 1 ? ', ' : '.'}
-                        </React.Fragment>
-                      );
-                    })}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            <AreaDirectory groups={areaGroups} slugEntries={Array.from(slugByAreaName.entries())} />
             <p className="t-areas-note">Nearby but not listed? Ask on WhatsApp.</p>
           </section>
 
@@ -248,6 +233,7 @@ export default function TutoringPage() {
             </p>
             <div className="t-actions">
               <BookButton />
+              <CallButton showCopy />
             </div>
           </section>
         </div>

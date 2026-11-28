@@ -20,14 +20,52 @@ export function TutorIntroduction() {
   return (
     <section className="t-section" aria-labelledby="teacher">
       <h2 id="teacher" className="t-h2">I personally teach every class.</h2>
+      <ul className="t-facts" aria-label="Tutor highlights">
+        <li>Engineer by qualification</li>
+        <li>6+ years teaching experience</li>
+        <li>1-to-1 at your home</li>
+      </ul>
       <p className="t-body">
-        I am an engineer by qualification, with over six years of teaching experience.
         Teaching is a passion for me. I enjoy helping students understand why a method works,
         ask questions freely and build confidence in Maths and Physics.
       </p>
       <p className="t-body">
         Your child learns directly with me, at their own pace, with one-to-one attention in every lesson.
       </p>
+    </section>
+  );
+}
+
+const boards = [
+  {
+    name: 'CBSE',
+    tone: 'cbse',
+    focus: 'NCERT concept clarity, Exemplar problems, and step-by-step board answer presentation.',
+  },
+  {
+    name: 'ICSE',
+    tone: 'icse',
+    focus: 'Strong fundamentals, Physics numericals, derivations, and structured marking-scheme practice.',
+  },
+  {
+    name: 'IGCSE',
+    tone: 'igcse',
+    focus: 'Cambridge syllabus alignment, application questions, and past-paper timing & technique.',
+  },
+];
+
+export function BoardCoverage() {
+  return (
+    <section className="t-section" aria-labelledby="boards">
+      <h2 id="boards" className="t-h2">Syllabuses covered (Classes 8–10)</h2>
+      <dl className="t-boards-list">
+        {boards.map((b) => (
+          <div key={b.name} className="t-board-row">
+            <dt className={`t-board-tag t-board-tag--${b.tone}`}>{b.name}</dt>
+            <dd className="t-board-desc">{b.focus}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }

@@ -9,7 +9,7 @@
 :root,
 [data-theme='light'] {
   --bg-main: #f8f8f6;
-  --bg-surface: #efefeb;
+  --bg-surface: #f2efe9;
   --bg-card: #ffffff;
   --bg-card-hover: #ffffff;
   --bg-glass: #ffffff;
@@ -22,7 +22,7 @@
   --text-secondary: #46464c;
   --text-muted: #67676d;
 
-  /* Ink blue: links, focus, the one highlighted plan (7.4:1 on the page) */
+  /* Ink blue: links, focus, primary CTA, and the highlighted plan */
   --accent: #2e3bc9;
   --accent-hover: #1f2aa0;
   --accent-gold: #2e3bc9;
@@ -30,9 +30,9 @@
   --accent-tint-strong: rgba(46, 59, 201, 0.16);
   --accent-border: rgba(46, 59, 201, 0.35);
 
-  /* Primary action: ink, turning ink-blue on hover */
-  --cta-bg: #141416;
-  --cta-bg-hover: #2e3bc9;
+  /* Primary action: ink-blue fill, crisp white text */
+  --cta-bg: #2e3bc9;
+  --cta-bg-hover: #1f2aa0;
   --cta-text: #ffffff;
 
   --ink-band: #141416;
@@ -87,9 +87,9 @@
   --accent-tint-strong: rgba(170, 177, 255, 0.18);
   --accent-border: rgba(170, 177, 255, 0.4);
 
-  --cta-bg: #f3f3ef;
-  --cta-bg-hover: #aab1ff;
-  --cta-text: #111113;
+  --cta-bg: #4f5bd5;
+  --cta-bg-hover: #606ce0;
+  --cta-text: #ffffff;
 
   --ink-band: #1b1b1f;
   --ink-band-text: #f3f3ef;
@@ -408,6 +408,7 @@ textarea {
   backdrop-filter: saturate(1.4) blur(16px);
   -webkit-backdrop-filter: saturate(1.4) blur(16px);
   border-bottom-color: var(--border-subtle);
+  box-shadow: 0 4px 20px -8px rgba(17, 17, 19, 0.08);
 }
 
 .site-nav-inner {
@@ -416,15 +417,18 @@ textarea {
   justify-content: space-between;
   gap: 24px;
   height: 72px;
+  transition: height 0.25s ease;
+}
+
+.site-nav.is-scrolled .site-nav-inner {
+  height: 64px;
 }
 
 .wordmark {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: 10px;
   min-height: 44px;
-  align-self: center;
-  padding-top: 8px;
   text-decoration: none;
   color: var(--text-primary);
 }
@@ -440,12 +444,19 @@ textarea {
 .wordmark-name em {
   font-style: italic;
   font-weight: 400;
+  color: var(--accent);
 }
 
 .wordmark-tag {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent-tint);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
 }
 
 .nav-links {
@@ -598,6 +609,28 @@ textarea {
 .nav-sheet .btn-primary {
   width: 100%;
   margin-top: 8px;
+}
+
+.nav-sheet-wa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  margin-top: 6px;
+  border-radius: var(--radius-md);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.nav-sheet-wa svg {
+  color: var(--whatsapp);
+}
+
+.nav-sheet-wa:hover {
+  background: var(--bg-surface);
 }
 
 @keyframes fadeIn {
@@ -1383,6 +1416,64 @@ textarea {
   font-size: 1rem;
   color: var(--text-secondary);
   line-height: 1.55;
+}
+
+.ai-bubble {
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+}
+
+.ai-bubble--patient {
+  border-left: 3px solid var(--text-muted);
+}
+
+.ai-bubble--assistant {
+  background: var(--accent-tint);
+  border-color: var(--accent-border);
+  border-left: 3px solid var(--accent);
+}
+
+.ai-bubble--sync {
+  border-left: 3px solid var(--whatsapp);
+}
+
+.ai-role {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.ai-bubble p {
+  padding-left: 0 !important;
+}
+
+.phone-frame-badge {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%) translateY(4px);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(22, 10, 24, 0.88);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.phone-frame:hover .phone-frame-badge,
+.phone-frame:focus-visible .phone-frame-badge {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
 }
 
 .offers-title {

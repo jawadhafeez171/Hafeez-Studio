@@ -6,6 +6,8 @@ import { motion, useInView, useReducedMotion } from 'motion/react';
 interface Step {
   time: string;
   text: string;
+  role?: string;
+  kind?: 'patient' | 'assistant' | 'sync';
 }
 
 const TYPING_MS = 520;
@@ -76,13 +78,15 @@ export default function EnquiryTimeline({ steps }: { steps: Step[] }) {
             >
               {step.time}
             </motion.span>
-            <motion.p
+            <motion.div
+              className={step.kind ? `ai-bubble ai-bubble--${step.kind}` : undefined}
               initial={false}
               animate={isShown ? shown : hidden}
               transition={{ duration: isShown ? 0.55 : 0, delay: isShown ? 0.06 : 0, ease: [0.16, 1, 0.3, 1] }}
             >
-              {step.text}
-            </motion.p>
+              {step.role && <span className="ai-role">{step.role}</span>}
+              <p>{step.text}</p>
+            </motion.div>
             {typingAt === i && (
               <motion.span
                 className="typing-dots"

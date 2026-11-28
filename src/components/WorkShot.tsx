@@ -36,6 +36,9 @@ export default function WorkShot({ href, name, src, alt, index }: WorkShotProps)
           sizes="(min-width: 1024px) 260px, (min-width: 640px) 45vw, 72vw"
           style={{ objectFit: 'cover', objectPosition: 'top' }}
         />
+        <span className="phone-frame-badge" aria-hidden="true">
+          Open live site ↗
+        </span>
       </div>
     </motion.a>
   );

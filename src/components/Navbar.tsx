@@ -2,11 +2,11 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Menu, X, ArrowRight } from 'lucide-react';
+import { Menu, X, ArrowRight, MessageCircle } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import ThemeToggle from './ThemeToggle';
 import { useContact } from '@/context/ContactContext';
-import { STUDIO_ORIGIN } from '@/lib/sites';
+import { STUDIO_ORIGIN, TUITION_ORIGIN } from '@/lib/sites';
 
 interface NavbarProps {
   onOpenContact?: () => void;
@@ -83,7 +83,7 @@ export default function Navbar({ onOpenContact: onOpenContactProp, isTutoringPag
   return (
     <header className={`site-nav${isScrolled || menuOpen ? ' is-scrolled' : ''}`}>
       <div className="container-custom site-nav-inner">
-        <Link href="/" className="wordmark" onClick={() => setMenuOpen(false)}>
+        <Link href={isTutoringPage ? TUITION_ORIGIN : '/'} className="wordmark" onClick={() => setMenuOpen(false)}>
           <span className="wordmark-name">
             Hafeez <em>{isTutoringPage ? 'Tutor' : 'Studio'}</em>
           </span>
@@ -192,6 +192,18 @@ export default function Navbar({ onOpenContact: onOpenContactProp, isTutoringPag
             >
               {isTutoringPage ? 'Book Free Trial Class' : 'Book a discovery call'}
             </button>
+            {!isTutoringPage && (
+              <a
+                href={`https://wa.me/919886658462?text=${encodeURIComponent("Hi Hafeez Studio, I'd like to discuss a project")}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="nav-sheet-wa"
+                onClick={() => setMenuOpen(false)}
+              >
+                <MessageCircle size={17} aria-hidden="true" />
+                <span>Or chat on WhatsApp</span>
+              </a>
+            )}
           </motion.div>
       )}
       </AnimatePresence>
