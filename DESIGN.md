@@ -145,3 +145,10 @@ None beyond the book button's background colour change on hover (0.2s ease). Not
 
 - The link preview (`opengraph-image.tsx`, 1200×630) matches the page: white ground, the wordmark (36px bold) and the headline (62px bold) in ink, "₹600 an hour · First class free" in green, and the boards line in soft ink, set in Atkinson Hyperlegible Next from the TTFs in `src/app/tutoring/_og`.
 - Favicon: a white "H" (Atkinson Hyperlegible Next Bold, outlined) on the page's green #1F6B48 tile (14px radius on 64). Files: `public/tutoring-favicon.svg` and `public/tutoring-apple-touch-icon.png` (180, square; iOS rounds it), wired in the tutoring layout's metadata.
+
+
+### Brighter colour treatment (2026-11-28)
+
+Keep the original single-column layout and Atkinson typography. The hero/header now use sunny yellow #FFE7A3 with deep green #075B42 headings, emerald #08734F actions (hover #065A3E), and a white price pill. Add short golden heading rules, a pale blue trial section, mint schedule section and warm yellow closing section. These are full-width bands, not cards. The phone layout and existing contact flow are unchanged.
+
+Hero background updated to sky blue #E1F1FF with a #9BCBED bottom rule. The header and browser theme colour also use sky blue #E1F1FF, with a #B9D8ED header divider. Green text and buttons remain unchanged.

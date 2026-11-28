@@ -6,10 +6,10 @@
   --ink: #16211c; /* 16.6:1 on white */
   --ink-soft: #4d5a53; /* 7.2:1 */
   --rule: #dde3df;
-  --green: #1f6b48; /* white text on it 6.5:1 */
-  --green-hover: #17563a;
-  --band: #fdf9ec; /* very pale yellow behind the top of the page */
-  --pill: #dcebe2;
+  --green: #08734f; /* white text on it 6.5:1 */
+  --green-hover: #065a3e;
+  --band: #e1f1ff; /* sky blue behind the header and hero */
+  --pill: #ffffff;
   --t-font: var(--font-atkinson), 'Segoe UI', system-ui, sans-serif;
 
   /* Tokens the shared contact dialog reads */
@@ -201,8 +201,8 @@ body:has(.tutor) {
   height: 100%;
   pointer-events: none;
   background-image:
-    linear-gradient(to right, rgba(31, 107, 72, 0.09) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(31, 107, 72, 0.09) 1px, transparent 1px);
+    linear-gradient(to right, rgba(8, 115, 79, 0.13) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(8, 115, 79, 0.13) 1px, transparent 1px);
   background-size: 24px 24px;
   background-position: right top;
   -webkit-mask-image: radial-gradient(ellipse 100% 90% at 100% 0%, #000 25%, transparent 75%);
@@ -574,3 +574,20 @@ body:has(.tutor) {
   background: var(--green);
   color: #ffffff;
 }
+
+/* A brighter colour treatment on the original single-column layout. */
+.t-title, .t-wordmark { color: #075b42; }
+.t-header { border-bottom-color: #b9d8ed; }
+.t-hero-band { background: #e1f1ff; border-bottom: 3px solid #9bcbed; }
+.t-h2 { color: #075b42; }
+.t-h2::after { content: ''; display: block; width: 42px; height: 4px; margin-top: 12px; border-radius: 2px; background: #edbd42; }
+.tutor main { overflow-x: clip; }
+.t-section:has(> #how), .t-section:has(> #schedule), .t-close { position: relative; isolation: isolate; }
+.t-section:has(> #how)::before, .t-section:has(> #schedule)::before, .t-close::before { content: ''; position: absolute; inset: 0 calc((100% - 100vw) / 2); z-index: -1; }
+.t-section:has(> #how)::before { background: #eaf4ff; }
+.t-section:has(> #schedule)::before { background: #eff9f1; }
+.t-close::before { background: #fff0bd; }
+.t-section:has(> #how) .t-steps li::before { color: #245b9c; }
+.t-faq details[open] summary { color: var(--green); }
+.t-book { border: 1px solid transparent; }
+.t-book:hover { border-color: #064c36; }

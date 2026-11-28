@@ -16,12 +16,12 @@ const title = 'Maths & Physics Home Tutor in Bangalore | Classes 8–10';
 const description =
   'One-to-one Maths and Physics home tuition for Classes 8–10 (CBSE, ICSE, IGCSE) in Indiranagar, Sadashivanagar, Koramangala & nearby. ₹600/hr, first class free.';
 
-// The browser bar matches the pale yellow top band
+// The browser bar matches the sky-blue top band
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#FDF9EC',
+  themeColor: '#E1F1FF',
 };
 
 // The tutoring business has its own identity and lives at tuition.hafeezstudio.com

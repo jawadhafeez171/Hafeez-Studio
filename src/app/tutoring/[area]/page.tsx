@@ -6,6 +6,7 @@ import { TUTOR_PHONE_DISPLAY, tutorWhatsAppUrlFor } from '@/lib/tutor';
 import { BookButton } from '../_components/contact';
 import { TutorFooter, TutorHeader, included } from '../_components/chrome';
 import { areaBySlug, areaPages } from '../areas';
+import { LessonDetails, TutorIntroduction, practicalFaqs, trialDescription } from '../_components/teaching-details';
 
 type Props = { params: Promise<{ area: string }> };
 
@@ -35,7 +36,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 const navLinks = [
   { href: '#localities', label: 'Localities' },
-  { href: '#included', label: "What's included" },
+  { href: '#teacher', label: 'Your tutor' },
+  { href: '#schedule', label: 'Classes & fees' },
   { href: '#faq', label: 'FAQ' },
 ];
 
@@ -50,6 +52,8 @@ export default async function AreaPage({ params }: Props) {
   // The shared fee and trial questions close every page; the area's own questions lead
   const faqs = [
     ...area.faqs,
+    ...practicalFaqs,
+    { q: 'What happens in the free trial class?', a: trialDescription },
     {
       q: `Where do the classes happen in ${area.name}?`,
       a: `At your home, one to one, anywhere in ${listOf(area.covers)}. Nearby but not listed? Ask on WhatsApp.`,
@@ -124,6 +128,7 @@ export default async function AreaPage({ params }: Props) {
         </section>
 
         <div className="t-wrap">
+          <TutorIntroduction />
           <section className="t-section" aria-labelledby="localities">
             <h2 id="localities" className="t-h2">
               Home tuition across {area.name}
@@ -148,6 +153,8 @@ export default async function AreaPage({ params }: Props) {
               ))}
             </ul>
           </section>
+
+          <LessonDetails />
 
           <section className="t-section" aria-labelledby="faq">
             <h2 id="faq" className="t-h2">

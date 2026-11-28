@@ -4,18 +4,19 @@ import { TUTOR_PHONE_DISPLAY } from '@/lib/tutor';
 import { BookButton } from './_components/contact';
 import { TutorFooter, TutorHeader, included } from './_components/chrome';
 import { slugByAreaName } from './areas';
+import { LessonDetails, TutorIntroduction, practicalFaqs, trialDescription } from './_components/teaching-details';
 
 // Header links to the page's sections
 const navLinks = [
-  { href: '#included', label: "What's included" },
-  { href: '#how', label: 'How it starts' },
+  { href: '#teacher', label: 'Your tutor' },
+  { href: '#schedule', label: 'Classes & fees' },
   { href: '#areas', label: 'Areas' },
   { href: '#faq', label: 'FAQ' },
 ];
 
 const steps = [
   "Message on WhatsApp with your child's class, board and area.",
-  'We fix a free trial class at your home.',
+  'I arrange a free trial class at your home to understand where your child needs help and work through a topic together.',
   'If it suits you, regular classes continue at ₹600 an hour.',
 ];
 
@@ -94,7 +95,7 @@ const faqs = [
   },
   {
     q: 'How does the free trial class work?',
-    a: "Send a WhatsApp message with your child's class, board and area. We fix a time for a trial class at your home, and regular classes continue only if it suits you.",
+    a: trialDescription,
   },
   {
     q: 'Do you help with board exam preparation?',
@@ -104,6 +105,7 @@ const faqs = [
     q: 'How will I know how my child is doing?',
     a: 'Short regular tests show what to work on next, and parents get updates on progress.',
   },
+  ...practicalFaqs,
 ];
 
 const business = {
@@ -172,6 +174,7 @@ export default function TutoringPage() {
         </section>
 
         <div className="t-wrap">
+          <TutorIntroduction />
           <section className="t-section" aria-labelledby="included">
             <h2 id="included" className="t-h2">
               What&apos;s included
@@ -192,7 +195,10 @@ export default function TutoringPage() {
                 <li key={step}>{step}</li>
               ))}
             </ol>
+            <p className="t-areas-note">{trialDescription}</p>
           </section>
+
+          <LessonDetails />
 
           <section className="t-section" aria-labelledby="areas">
             <h2 id="areas" className="t-h2">
