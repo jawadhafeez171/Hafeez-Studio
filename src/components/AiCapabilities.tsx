@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, ShieldCheck } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ShieldCheck } from 'lucide-react';
 import ContactButton from './ContactButton';
 import EnquiryTimeline from './EnquiryTimeline';
 
@@ -66,6 +66,24 @@ const offers = [
   },
 ];
 
+// Pipelines we built and run ourselves on live sites; describe only what they actually do, no unverified numbers
+const pipelines = [
+  {
+    title: 'Reading government job notices',
+    site: 'India Job Notice',
+    url: 'https://www.indiajobnotice.com/',
+    domain: 'indiajobnotice.com',
+    body: 'Three times a day it checks official recruitment sites for new notices. AI reads each one and pulls out the posts, last dates, qualifications and age limits for every category, so visitors can see which jobs they qualify for.',
+  },
+  {
+    title: 'Daily current affairs for exam prep',
+    site: 'ExamNation',
+    url: 'https://examnation.in/',
+    domain: 'examnation.in',
+    body: 'Every day it turns official releases into short, exam-focused notes, tags each one by subject and exam, and writes practice questions from them for UPSC, KPSC and Karnataka exam candidates.',
+  },
+];
+
 const ordinal = ['First', 'Then', 'Finally'];
 
 export default function AiCapabilities() {
@@ -121,6 +139,25 @@ export default function AiCapabilities() {
               <ArrowRight size={17} aria-hidden="true" />
             </ContactButton>
           </div>
+        </div>
+
+        <div className="pipelines">
+          <h3 className="pipelines-title">AI pipelines we already run</h3>
+          <p className="pipelines-lede">Two we built and keep running every day. Open either site to see what they produce.</p>
+          <ul className="pipelines-list">
+            {pipelines.map((p) => (
+              <li key={p.title}>
+                <p className="label">{p.site}</p>
+                <h4>{p.title}</h4>
+                <p>{p.body}</p>
+                <a href={p.url} target="_blank" rel="noopener noreferrer" className="text-link">
+                  <span>{p.domain}</span>
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

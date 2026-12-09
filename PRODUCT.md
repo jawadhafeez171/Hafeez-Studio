@@ -45,7 +45,7 @@ Websites and AI automation are equal-weight core offers, sold by the same people
 
 - Live client sites, linkable, with logos in `public/clients/` and phone screenshots in `public/clients/shots/`: Cambridge English School (English-medium State Board school, Pre-Nursery to Class 10, English and Kannada; added 2026-11-11), JointXperts (orthopaedic practice, Bengaluru), Encourage India IAS Academy (UPSC/KPSC coaching), Construction Buddy (turnkey home construction, Bangalore), India Job Notice (national government job portal; age/eligibility checker, age calculator, exam calendar, saved jobs), ExamNation (examnation.in: previous-year UPSC/KPSC/KEA/KSP papers as timed mock tests in English, Hindi and Kannada; added 2026-12-09).
 - Client testimonials: available with permission (not yet collected on the site).
-- Real AI/automation project examples: available to show or describe (not yet on the site).
+- Real AI pipelines, shown in the AI section (`src/components/AiCapabilities.tsx`, added 2026-12-09): India Job Notice (checks official recruitment sites three times a day; AI extracts posts, last dates, qualifications and category-wise age limits from each notice) and ExamNation (daily current-affairs notes from official releases, tagged by subject and exam, with generated practice questions). No published volume numbers yet.
 - **Not available, do not fabricate:** verified client performance metrics. Figures currently on the site ("3x lead inflow", "5 clinics synced", "< 0.8s" per client) are unverified and should not be extended or repeated as proof. No founder photo or bio is to be published. No invented case studies, industry statistics, or benchmark claims.
 
 ## Product Principles

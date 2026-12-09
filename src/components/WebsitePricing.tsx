@@ -18,7 +18,7 @@ const plans = [
     timeframe: '48 hours*',
     desc: 'For consultants and local businesses that need a clean, credible site that turns visitors into enquiries.',
     isPopular: false,
-    example: { name: 'Encourage India IAS Academy', url: 'https://www.encourageindiaias.com/' },
+    example: { name: 'Cambridge English School', url: 'https://www.cambridgeschooldbp.com/en' },
     features: [
       'A custom 1–3 page site for your business',
       'Built to load in under a second on mobile',
@@ -55,7 +55,7 @@ const plans = [
     timeframe: '2–3 weeks',
     desc: 'For businesses that need more than a website: client portals, memberships, payments or automated workflows.',
     isPopular: false,
-    example: { name: 'Construction Buddy', url: 'https://constructionbuddy.in/' },
+    example: { name: 'ExamNation', url: 'https://examnation.in/' },
     features: [
       'A web app with as many pages as you need',
       'Customer logins and a personal dashboard',
