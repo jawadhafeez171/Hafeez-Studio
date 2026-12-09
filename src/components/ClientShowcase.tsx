@@ -47,16 +47,6 @@ export const clientsData: ClientItem[] = [
     shotAlt: 'Encourage India IAS Academy home screen on a phone',
   },
   {
-    name: 'ExamNation',
-    url: 'https://examnation.in/',
-    domain: 'examnation.in',
-    category: 'Exam practice platform',
-    summary:
-      'Previous-year UPSC, KPSC, KEA and KSP papers taken as timed, negatively marked mock tests, switchable mid-question between English, Hindi and Kannada, with a subject-by-subject breakdown after.',
-    shot: '/clients/shots/examnation.jpg',
-    shotAlt: 'ExamNation home screen on a phone, headed "Previous-year papers, practised under exam conditions"',
-  },
-  {
     name: 'Construction Buddy',
     url: 'https://constructionbuddy.in/',
     domain: 'constructionbuddy.in',
@@ -65,6 +55,16 @@ export const clientsData: ClientItem[] = [
       "A turnkey builder's site that walks families through packages and build stages, with WhatsApp and call always in reach.",
     shot: '/clients/shots/constructionbuddy.jpg',
     shotAlt: 'Construction Buddy home screen on a phone',
+  },
+  {
+    name: 'ExamNation',
+    url: 'https://examnation.in/',
+    domain: 'examnation.in',
+    category: 'Exam practice platform',
+    summary:
+      'Previous-year UPSC, KPSC, KEA and KSP papers taken as timed, negatively marked mock tests, switchable mid-question between English, Hindi and Kannada, with a subject-by-subject breakdown after. Plus daily current affairs, tagged to each exam, with practice questions.',
+    shot: '/clients/shots/examnation.jpg',
+    shotAlt: 'ExamNation home screen on a phone, headed "Previous-year papers, practised under exam conditions"',
   },
   {
     name: 'India Job Notice',
@@ -87,7 +87,7 @@ export default function ClientShowcase() {
             Sites we&apos;ve built, <em>live right now.</em>
           </h2>
           <p className="section-lede">
-            A school, an orthopaedic practice, an exam academy, an exam-practice platform, a construction firm and a national job portal.
+            A school, an orthopaedic practice, an exam academy, a construction firm, an exam-practice platform and a national job portal.
             Every one is live, so open them on your phone and judge the work for yourself.
           </p>
         </div>
