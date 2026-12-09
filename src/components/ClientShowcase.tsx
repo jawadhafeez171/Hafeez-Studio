@@ -17,16 +17,6 @@ export interface ClientItem {
 // Summaries describe only what is visible on the live sites; no outcome numbers until clients verify them
 export const clientsData: ClientItem[] = [
   {
-    name: 'Dstellar',
-    url: 'https://www.dstellarss.com/',
-    domain: 'dstellarss.com',
-    category: 'Enterprise SAP consulting',
-    summary:
-      'A site for an SAP consulting firm that walks visitors through its industries, services and own software products, with assessment booking and WhatsApp always in reach.',
-    shot: '/clients/shots/dstellarss.jpg',
-    shotAlt: 'Dstellar industries page on a phone, headed "Deep in the verticals that matter to you"',
-  },
-  {
     name: 'Cambridge English School',
     url: 'https://www.cambridgeschooldbp.com/en',
     domain: 'cambridgeschooldbp.com',
@@ -57,6 +47,16 @@ export const clientsData: ClientItem[] = [
     shotAlt: 'Encourage India IAS Academy home screen on a phone',
   },
   {
+    name: 'ExamNation',
+    url: 'https://examnation.in/',
+    domain: 'examnation.in',
+    category: 'Exam practice platform',
+    summary:
+      'Previous-year UPSC, KPSC, KEA and KSP papers taken as timed, negatively marked mock tests, switchable mid-question between English, Hindi and Kannada, with a subject-by-subject breakdown after.',
+    shot: '/clients/shots/examnation.jpg',
+    shotAlt: 'ExamNation home screen on a phone, headed "Previous-year papers, practised under exam conditions"',
+  },
+  {
     name: 'Construction Buddy',
     url: 'https://constructionbuddy.in/',
     domain: 'constructionbuddy.in',
@@ -72,9 +72,9 @@ export const clientsData: ClientItem[] = [
     domain: 'indiajobnotice.com',
     category: 'Government jobs portal',
     summary:
-      'A government-jobs portal where every listing is read from the official notice, searchable by state and by age.',
+      'A government-jobs portal where every listing is read from the official notice. Visitors can check which jobs fit their age, category and qualification, work out age limits, follow an exam calendar, and save jobs across devices.',
     shot: '/clients/shots/indiajobnotice.jpg',
-    shotAlt: 'India Job Notice home screen on a phone',
+    shotAlt: 'India Job Notice home screen on a phone, headed "Government jobs, verified"',
   },
 ];
 
@@ -87,7 +87,7 @@ export default function ClientShowcase() {
             Sites we&apos;ve built, <em>live right now.</em>
           </h2>
           <p className="section-lede">
-            An SAP consulting firm, a school, an orthopaedic practice, an exam academy, a construction firm and a national job portal.
+            A school, an orthopaedic practice, an exam academy, an exam-practice platform, a construction firm and a national job portal.
             Every one is live, so open them on your phone and judge the work for yourself.
           </p>
         </div>
