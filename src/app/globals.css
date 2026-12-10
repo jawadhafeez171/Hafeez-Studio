@@ -716,16 +716,67 @@ textarea {
   display: block;
 }
 
-/* Load entrance, pure CSS so it stays smooth while the page is still loading.
-   Words rise one after another (delays set inline in Hero.tsx), then the rest of the copy follows as one group.
+/* Load entrance, pure CSS so it plays before JavaScript and stays smooth while the page loads.
+   The headline types in: each letter appears instantly at its own delay (--d, set inline in Hero.tsx) and an ink-blue
+   caret sits after the newest letter for as long as it is the newest (--g). The last letter's caret blinks twice,
+   then goes. The rest of the copy rises as one group while the second line is still typing.
    opacity starts at 0.001, not 0, so the headline still counts as the page's largest paint. */
-.hero-word {
-  display: inline-block;
-  animation: heroRise 700ms var(--ease-out) both;
+.hero-typed-word {
+  white-space: nowrap;
+}
+
+.hero-char {
+  position: relative;
+  animation: heroChar 1ms steps(1, jump-start) var(--d) both;
+}
+
+.hero-char::after {
+  content: '';
+  position: absolute;
+  top: 0.12em;
+  bottom: 0.08em;
+  right: -0.06em;
+  width: 2px;
+  background: var(--accent);
+  opacity: 0;
+  pointer-events: none;
+  animation: heroCaret var(--g) steps(1) var(--d);
+}
+
+.hero-char--last::after {
+  animation: heroCaretEnd 1400ms steps(1) var(--d) forwards;
 }
 
 .hero-rest {
-  animation: heroRise 600ms var(--ease-out) 380ms both;
+  animation: heroRise 600ms var(--ease-out) 600ms both;
+}
+
+@keyframes heroChar {
+  from {
+    opacity: 0.001;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes heroCaret {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes heroCaretEnd {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  25%,
+  75%,
+  100% {
+    opacity: 0;
+  }
 }
 
 @keyframes heroRise {
@@ -747,10 +798,14 @@ textarea {
 
 /* Reduced motion: no movement, a short fade instead (beats the global 0.01ms reset by specificity) */
 @media (prefers-reduced-motion: reduce) {
-  .hero-title .hero-word,
+  .hero-title .hero-char,
   .hero-copy .hero-rest {
     animation: heroFade 300ms ease both !important;
     animation-delay: 0ms !important;
+  }
+
+  .hero-title .hero-char::after {
+    animation: none !important;
   }
 }
 
