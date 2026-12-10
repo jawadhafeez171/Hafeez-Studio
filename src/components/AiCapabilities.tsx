@@ -2,6 +2,8 @@ import React from 'react';
 import { ArrowRight, ArrowUpRight, ShieldCheck } from 'lucide-react';
 import ContactButton from './ContactButton';
 import EnquiryTimeline from './EnquiryTimeline';
+import PipelineFlow from './PipelineFlow';
+import RiseText from './RiseText';
 
 // How a lead moves through one Hafeez Studio build: the website and the automation, designed together
 const flow = [
@@ -73,6 +75,9 @@ const pipelines = [
     site: 'India Job Notice',
     url: 'https://www.indiajobnotice.com/',
     domain: 'indiajobnotice.com',
+    source: 'Official recruitment sites',
+    step: 'AI reads each notice',
+    outputs: ['Age limit by category', 'Last date', 'Posts', 'Qualification'],
     body: 'Three times a day it checks official recruitment sites for new notices. AI reads each one and pulls out the posts, last dates, qualifications and age limits for every category, so visitors can see which jobs they qualify for.',
   },
   {
@@ -80,6 +85,9 @@ const pipelines = [
     site: 'ExamNation',
     url: 'https://examnation.in/',
     domain: 'examnation.in',
+    source: 'Official releases',
+    step: 'AI writes the note',
+    outputs: ['Practice question', 'Short note', 'Subject tag', 'Exam tag'],
     body: 'Every day it turns official releases into short, exam-focused notes, tags each one by subject and exam, and writes practice questions from them for UPSC, KPSC and Karnataka exam candidates.',
   },
 ];
@@ -142,11 +150,12 @@ export default function AiCapabilities() {
         </div>
 
         <div className="pipelines">
-          <h3 className="pipelines-title">AI pipelines we already run</h3>
+          <RiseText className="pipelines-title" text="AI pipelines we already run" />
           <p className="pipelines-lede">Two we built and keep running every day. Open either site to see what they produce.</p>
           <ul className="pipelines-list">
             {pipelines.map((p) => (
               <li key={p.title}>
+                <PipelineFlow source={p.source} step={p.step} outputs={p.outputs} />
                 <p className="label">{p.site}</p>
                 <h4>{p.title}</h4>
                 <p>{p.body}</p>
